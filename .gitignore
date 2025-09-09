@@ -1,0 +1,43 @@
+# Виртуальное окружение
+venv/
+env/
+
+# База данных SQLite
+*.sqlite3
+
+# Миграции
+**/migrations/[^_]*.py
+**/migrations/__pycache__/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Логи и временные файлы
+*.log
+*.pot
+*.pyc
+*.pyo
+*.~ 
+*.swp
+*.swo
+
+# Конфигурационные файлы
+*.env
+.env.*
+
+# Конфиги IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Файлы pytest или coverage (на будущее, если тесты нужны)
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.cache

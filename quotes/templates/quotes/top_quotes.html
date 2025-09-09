@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Top 10 Quotes</title>
+    <style>
+        .sort-link {
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .sort-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Top 10 Quotes by {{ sort_by|title }}</h1>
+
+    <div style="margin-bottom: 20px;">
+        <strong>Сортировать по:</strong>
+        <a href="?sort=likes" class="sort-link">👍 Лайки</a> |
+        <a href="?sort=dislikes" class="sort-link">👎 Дизлайки</a> |
+        <a href="?sort=views" class="sort-link">👁️ Просмотры</a> |
+        <a href="?sort=recent" class="sort-link">🕒 Недавние</a>
+    </div>
+
+    <ul>
+        {% for quote in quotes %}
+            <li style="margin-bottom: 20px;">
+                <strong>{{ quote.text }}</strong><br>
+                <em>Source:</em> {{ quote.source.name }}<br>
+                <small>
+                    👍 Likes: {{ quote.likes }} |
+                    👎 Dislikes: {{ quote.dislikes }} |
+                    👁️ Views: {{ quote.views }}
+                </small>
+            </li>
+            <hr>
+        {% empty %}
+            <li>No quotes found.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">← Назад к случайной цитате</a>
+</body>
+</html>

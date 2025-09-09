@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Quote</title>
+    <script>
+        async function loadNewQuote() {
+            const response = await fetch("/api/random/");
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById("quote-text").textContent = `"${data.text}"`;
+                document.getElementById("quote-source").textContent = data.source;
+                document.getElementById("quote-views").textContent = data.views;
+                document.getElementById("like-count").textContent = data.likes;
+                document.getElementById("dislike-count").textContent = data.dislikes;
+                document.getElementById("like-form").action = `/like/${data.id}/`;
+            }
+        }
+    </script>
+</head>
+<body>
+    {% if quote %}
+        <h2 id="quote-text">"{{ quote.text }}"</h2>
+        <p><strong>Source:</strong> <span id="quote-source">{{ quote.source.name }}</span></p>
+        <p><strong>Views:</strong> <span id="quote-views">{{ quote.views }}</span></p>
+
+        <form method="post" action="{% url 'like_quote' quote.id %}" id="like-form">
+            {% csrf_token %}
+            <button type="submit" name="action" value="like">👍 Like (<span id="like-count">{{ quote.likes }}</span>)</button>
+            <button type="submit" name="action" value="dislike">👎 Dislike (<span id="dislike-count">{{ quote.dislikes }}</span>)</button>
+        </form>
+
+        <br>
+        <button onclick="loadNewQuote()">🔁 Показать другую</button>
+    {% else %}
+        <p>No quotes available yet.</p>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'top_quotes' %}" style="text-decoration: none; font-weight: bold;">🏆 Перейти в топ-10 цитат</a>
+</body>
+</html>
